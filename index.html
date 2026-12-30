@@ -36,8 +36,8 @@
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       <!-- Logo SVG Xendar -->
-      <a href="#" class="flex items-center gap-2.5 group">
-        <svg class="h-9 w-auto" viewBox="0 0 180 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Xendar">
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <svg class="h-7 sm:h-9 w-auto" viewBox="0 0 180 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Xendar">
           <defs>
             <linearGradient id="xTealTop" x1="18" y1="4" x2="36" y2="20" gradientUnits="userSpaceOnUse">
               <stop stop-color="#5CC8C9"/>
@@ -67,12 +67,16 @@
         <a href="#movilidad" class="hover:text-xendar-navy transition">Movilidad</a>
         <a href="#sustentable" class="hover:text-xendar-navy transition">Sustentable</a>
         <a href="#smart" class="hover:text-xendar-navy transition">Smart</a>
+        <a href="renovables.html" class="text-xendar-teal hover:text-xendar-navy font-semibold transition">Cotizador Solar</a>
         <a href="#contacto" class="hover:text-xendar-navy transition">Contacto</a>
       </nav>
 
       <!-- Acciones -->
-      <div class="flex items-center gap-3">
-        <a href="#contacto" class="bg-xendar-navy hover:bg-xendar-dark text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-sm transition">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="renovables.html" class="md:hidden bg-xendar-teal hover:bg-xendar-navy text-white text-xs font-semibold px-3 py-2 rounded-lg shadow-sm whitespace-nowrap transition">
+          Cotizador Solar
+        </a>
+        <a href="#contacto" class="bg-xendar-navy hover:bg-xendar-dark text-white text-xs sm:text-sm font-semibold px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg shadow-sm whitespace-nowrap transition">
           Solicitar Demo
         </a>
       </div>
@@ -256,12 +260,17 @@
 
       <div class="grid md:grid-cols-3 gap-6">
         <!-- Energía Fotovoltaica -->
-        <div class="bg-xendar-light/50 rounded-2xl p-7 border border-slate-200 shadow-sm">
-          <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded mb-4">Solar · Fotovoltaica</span>
-          <h3 class="text-xl font-bold text-xendar-navy mb-2">Energías Renovables y Fotovoltaica</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            Diseño e integración de sistemas solares fotovoltaicos para ahorro energético en edificios, espacios públicos e infraestructura urbana autónoma, reduciendo costos fijos y huella de carbono.
-          </p>
+        <div class="bg-xendar-light/50 rounded-2xl p-7 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded mb-4">Solar · Fotovoltaica</span>
+            <h3 class="text-xl font-bold text-xendar-navy mb-2">Energías Renovables y Fotovoltaica</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Diseño e integración de sistemas solares fotovoltaicos para ahorro energético en edificios, espacios públicos e infraestructura urbana autónoma, reduciendo costos fijos y huella de carbono.
+            </p>
+          </div>
+          <a href="renovables.html" class="mt-6 inline-flex items-center justify-center gap-2 bg-xendar-teal hover:bg-xendar-navy text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm transition">
+            Configurar mi Sistema Solar <span>→</span>
+          </a>
         </div>
 
         <!-- Estaciones de Hidratación -->
