@@ -407,27 +407,10 @@
                 </div>
               </div>
 
-              <!-- Pre-dimensionamiento orientativo -->
+              <!-- Nota de dimensionamiento personalizado -->
               <div class="bg-xendar-light rounded-xl border border-slate-200/80 p-4">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-xendar-teal mb-3">
-                  Pre-dimensionamiento orientativo
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                  <div class="bg-white rounded-lg border border-slate-200/80 p-3">
-                    <div class="text-[11px] text-slate-500 font-medium">Potencia pico crítica</div>
-                    <div class="text-xl font-extrabold text-xendar-navy mt-0.5 tabular-nums">
-                      <span id="summary-peak-kw">0.00</span> <span class="text-xs font-bold text-slate-500">kW</span>
-                    </div>
-                  </div>
-                  <div class="bg-white rounded-lg border border-slate-200/80 p-3">
-                    <div class="text-[11px] text-slate-500 font-medium">Banco de baterías</div>
-                    <div class="text-xl font-extrabold text-xendar-teal mt-0.5 tabular-nums">
-                      <span id="summary-battery-kwh">0.0</span> <span class="text-xs font-bold text-slate-500">kWh</span>
-                    </div>
-                  </div>
-                </div>
-                <p class="mt-3 text-[11px] text-slate-500 leading-relaxed">
-                  Estimado con simultaneidad <strong>0.65</strong> y eficiencia/DoD litio <strong>0.85</strong>. Los equipos escritos en <strong>Extras</strong> se calculan en la cotización personalizada.
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Nuestro equipo de ingeniería dimensionará los paneles, el inversor y el banco de baterías exacto para tu caso.
                 </p>
               </div>
 
@@ -511,8 +494,6 @@
       const DEFAULT_LNG = -60.2252;
       const DEFAULT_ZOOM = 12;
       const WHATSAPP_NUMBER = '5493364260263';
-      const SIMULTANEITY_FACTOR = 0.65;
-      const LITHIUM_EFFICIENCY_DOD = 0.85;
 
       // Ilustraciones SVG limpias y estilizadas (xendar-navy #1E334D y xendar-teal #2B8A91)
       const APPLIANCES = [
@@ -812,9 +793,6 @@
                 <div class="w-16 h-16 rounded-xl bg-xendar-light border border-slate-200/80 flex items-center justify-center shrink-0">
                   ${app.svg}
                 </div>
-                <span class="text-[11px] font-bold text-xendar-teal bg-xendar-teal/10 px-2.5 py-1 rounded-full whitespace-nowrap">
-                  ~${app.watts} W
-                </span>
               </div>
 
               <div class="mb-5">
@@ -1077,29 +1055,21 @@
       function calculateMetrics() {
         let totalOwned = 0;
         let totalBackup = 0;
-        let backupWatts = 0;
 
         APPLIANCES.forEach((app) => {
           const { owned, backup } = state.quantities[app.id];
           totalOwned += owned;
           totalBackup += backup;
-          backupWatts += backup * app.watts;
         });
-
-        const peakKw = backupWatts / 1000;
-        const batteryKwh = (backupWatts * state.hours * SIMULTANEITY_FACTOR) / (LITHIUM_EFFICIENCY_DOD * 1000);
 
         return {
           totalOwned,
-          totalBackup,
-          backupWatts,
-          peakKw,
-          batteryKwh
+          totalBackup
         };
       }
 
       function updateSummary() {
-        const { totalOwned, totalBackup, peakKw, batteryKwh } = calculateMetrics();
+        const { totalOwned, totalBackup } = calculateMetrics();
 
         document.getElementById('summary-total-owned').textContent =
           totalOwned === 1 ? '1 equipo' : `${totalOwned} equipos`;
@@ -1107,14 +1077,11 @@
           totalBackup === 1 ? '1 equipo' : `${totalBackup} equipos`;
         document.getElementById('summary-hours').textContent =
           state.hours === 1 ? '1 hora' : `${state.hours} horas`;
-
-        document.getElementById('summary-peak-kw').textContent = peakKw.toFixed(2);
-        document.getElementById('summary-battery-kwh').textContent = batteryKwh.toFixed(1);
       }
 
       // Envío por WhatsApp con validación
       document.getElementById('btn-whatsapp').addEventListener('click', () => {
-        const { totalOwned, totalBackup, peakKw, batteryKwh } = calculateMetrics();
+        const { totalOwned, totalBackup } = calculateMetrics();
         const extrasTrimmed = state.extras.trim();
 
         if (totalOwned === 0 && totalBackup === 0 && extrasTrimmed === '') {
@@ -1159,7 +1126,7 @@
         const backupList = APPLIANCES.filter((a) => state.quantities[a.id].backup > 0);
         if (backupList.length > 0) {
           backupList.forEach((a) => {
-            lines.push(`• ${a.name}: ${state.quantities[a.id].backup} (~${a.watts} W c/u)`);
+            lines.push(`• ${a.name}: ${state.quantities[a.id].backup}`);
           });
         } else {
           lines.push('• Ninguno seleccionado');
@@ -1173,12 +1140,6 @@
 
         lines.push('');
         lines.push(`*Autonomía deseada:* ${state.hours} ${state.hours === 1 ? 'hora' : 'horas'}`);
-        lines.push('*Pre-dimensionamiento orientativo:*');
-        lines.push(`• Potencia pico crítica: ${peakKw.toFixed(2)} kW`);
-        lines.push(`• Banco de baterías estimado: ${batteryKwh.toFixed(1)} kWh`);
-        if (extrasTrimmed) {
-          lines.push('_(Los equipos en Extras quedan pendientes de sumar en la cotización)_');
-        }
 
         const encodedMessage = encodeURIComponent(lines.join('\n'));
         const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
